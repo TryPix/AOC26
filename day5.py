@@ -51,7 +51,9 @@ for i in range(nb):
         for k in range(nb):
             b1, b2, b3 = buttons[i], buttons[j], buttons[k]
             val = apply_op(0, b1)
+            reachable.add(val)
             val = apply_op(val, b2)
+            reachable.add(val)
             val = apply_op(val, b3)
             reachable.add(val)
 
