@@ -6,10 +6,6 @@ filename = "data/day7.txt"
 with open(filename) as f:
     instructions = f.read().replace(' is', '').replace(' at', '').replace(' from', '').replace(' between', '').replace(' and', '').splitlines()
 
-resolved = {}
-relative = {}
-between = {}
-
 def variable(name):
     return Real(name + '_x'), Real(name + '_y')
 
@@ -26,14 +22,11 @@ for instr in instructions:
         
         s.add(vx == x)
         s.add(vy == y)
-        
-        resolved[location] = (x, y)
         continue
     
     if parts[1][0] == '+' or parts[1][0] == '-':
         location, relative_coords_str, relative_to = parts[0], parts[1].split(','), parts[2]
         dx, dy = int(relative_coords_str[0]), int(relative_coords_str[1])
-        relative[location] = ((dx, dy), relative_to)
         
         vx, vy = variable(location)
         vxto, vyto = variable(relative_to)
@@ -43,7 +36,6 @@ for instr in instructions:
         continue
     
     location = parts[0]
-    between[location] = (parts[1], parts[2])
     
     vx, vy = variable(location)
     vxlo, vylo = variable(parts[1])
